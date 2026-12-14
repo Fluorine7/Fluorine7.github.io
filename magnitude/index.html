@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0b0e">
+<title>望远镜极限星等计算器 · Fluorine Zhu</title>
+<meta name="description" content="估算用望远镜目视能看见多暗的恒星。输入口径、倍率和天空条件，对比不同倍率下的极限星等。">
+<link rel="stylesheet" href="style.css">
+<script defer src="model.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a href="../" class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 0Q23 21 44 22Q23 23 22 44Q21 23 0 22Q21 21 22 0" fill="currentColor" stroke="none"/><circle cx="22" cy="22" r="15" stroke-width=".8"/><path d="m9 9 26 26M9 35 35 9" stroke-width=".8"/></svg>Fluorine Zhu</a>
+    <a href="../#tools" class="back"><svg viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg>天文小工具</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="heading">
+    <div><h1>望远镜极限星等计算器</h1>
+      <p>透过目镜，最暗能看见几等星？</p>
+    </div>
+    <a href="#guide">参数说明 <svg viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+  </div>
+  <noscript>请启用 JavaScript 后使用计算器。</noscript>
+  <div class="workspace">
+    <form id="inputs" novalidate>
+      <section>
+        <div class="row"><h2><span>01</span>望远镜</h2>
+          <button type="reset" class="reset"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.4 7M4 4v6h6"/></svg>恢复默认</button>
+        </div>
+        <div class="fields">
+          <div><label for="aperture">口径</label>
+            <div class="input"><input type="text" inputmode="decimal" id="aperture" value="10" required>
+              <select id="units" aria-label="口径单位"><option value="inch">英寸</option><option value="mm">毫米</option></select></div>
+          </div>
+          <div><label for="power">放大倍数</label><div class="input"><input type="text" inputmode="decimal" id="power" value="250" required><span>×</span></div></div>
+          <div class="full"><label for="type">光学结构</label>
+            <select id="type"><option value="newton">牛顿反射镜</option><option value="refractor">折射镜</option><option value="sct">施密特–卡塞格林镜（SCT）</option></select>
+          </div>
+          <div id="coating-row"><label for="coating">单面反射率</label>
+            <select id="coating"><option value="88">标准 · 88%</option><option value="95">增强 · 95%</option></select>
+          </div>
+          <div><label for="loss">镜面洁净度</label>
+            <select id="loss"><option value="0">干净</option><option value="15" selected>一般</option><option value="30">较脏</option></select>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2><span>02</span>夜空与目标</h2>
+        <div class="row choice">
+          <span>天顶夜空</span>
+          <div class="switch" role="group" aria-label="天顶夜空输入方式">
+            <button type="button" data-mode="nelm" aria-pressed="true">肉眼极限</button>
+            <button type="button" data-mode="sqm" aria-pressed="false">SQM 读数</button>
+          </div>
+        </div>
+        <div class="fields">
+          <div id="nelm-row"><label for="nelm">肉眼极限星等</label><div class="input"><input type="text" inputmode="decimal" id="nelm" value="6.0" required><span>等</span></div></div>
+          <div id="sqm-row" hidden><label for="sqm">天光亮度</label><div class="input"><input type="text" inputmode="decimal" id="sqm" value="20.0" required><span>mag/arcsec²</span></div></div>
+          <div><label for="seeing">视宁度</label><div class="input"><input type="text" inputmode="decimal" id="seeing" value="1" required><span>角秒</span></div></div>
+          <p class="full hint" id="sky-hint" hidden></p>
+          <div><label for="altitude">目标地平高度</label><div class="input"><input type="text" inputmode="decimal" id="altitude" value="60" required><span>°</span></div></div>
+          <div class="derived"><span>对应天顶距</span><output id="zenith" for="altitude">30°</output></div>
+          <div><label for="color">恒星色指数 B−V</label><div class="input"><input type="text" id="color" value="0" required><span>mag</span></div></div>
+          <div><label for="extinction">大气消光系数</label><div class="input"><input type="text" inputmode="decimal" id="extinction" value="0.3" required><span>mag/airmass</span></div></div>
+        </div>
+      </section>
+      <section>
+        <h2><span>03</span>观测者</h2>
+        <div class="row choice"><span>暗适应瞳孔</span>
+          <div class="switch" role="group" aria-label="瞳孔直径输入方式">
+            <button type="button" data-mode="pupil" aria-pressed="true">直接填写</button>
+            <button type="button" data-mode="age" aria-pressed="false">按年龄估算</button>
+          </div>
+        </div>
+        <div class="fields">
+          <div id="pupil-row"><label for="pupil">瞳孔直径</label><div class="input"><input type="text" inputmode="decimal" id="pupil" value="6" required><span>mm</span></div></div>
+          <div id="age-row" hidden><label for="age">年龄</label><div class="input"><input type="text" inputmode="decimal" id="age" value="35" required><span>岁</span></div></div>
+          <div><label for="experience">目视经验</label><select id="experience"><option value="1">初次观测</option><option value="3">偶尔观测</option><option value="5" selected>一般</option><option value="7">熟练</option><option value="9">经验丰富</option></select></div>
+          <p id="eye-hint" class="full hint" hidden></p>
+        </div>
+      </section>
+      <div id="problems" role="alert" hidden></div>
+    </form>
+    <aside id="result">
+      <div class="summary" aria-live="polite" aria-atomic="true">
+        <div class="result-name"><i></i>目视极限星等</div>
+        <div class="score"><output id="limit">—</output><span>等</span></div>
+        <p id="interpret">只估算恒星点源，不适用于摄影。</p>
+      </div>
+      <div class="readings">
+        <div>出瞳直径<strong id="exit-pupil">—</strong></div>
+        <div>系统透过率<strong id="efficiency">—</strong></div>
+        <div>较肉眼提升<strong id="gain">—</strong></div>
+      </div>
+      <p id="advice" hidden></p>
+      <div class="plot">
+        <div class="row"><h3>倍率与极限星等</h3><span id="current"></span></div>
+        <svg id="curve" viewBox="0 0 360 153" role="img" aria-label="当前条件下不同放大倍数的极限星等"></svg>
+        <label for="power-range" class="visually-hidden">调整放大倍数</label>
+        <input id="power-range" type="range" min="25" max="550" value="250">
+        <div class="row range-ends"><span id="lo"></span><span>拖动调整倍率</span><span id="hi"></span></div>
+      </div>
+    </aside>
+    <div id="mini" aria-hidden="true" hidden>目视极限星等 <strong id="mini-score"></strong></div>
+  </div>
+  <section id="guide">
+    <h2>参数说明</h2>
+    <p>估算的是单眼通过目镜、充分暗适应后勉强能辨认的恒星。星等数值越大，恒星越暗。结果保留一位小数，实际观测未必能精确到 0.1 等。</p>
+    <details open>
+      <summary>怎样判断一颗星能不能看见？</summary>
+      <p>假设算出的极限是 15.1 等，同样条件下，14 等星通常比 15 等星容易看见，16 等星则很可能看不到。接近极限时，试试稍微移开视线，用余光观察。</p>
+      <p>星云、星系的总亮度分散在一片面积上，不能直接拿综合星等来判断。相机还涉及曝光、噪声与采样，也不能套用这个结果。</p>
+    </details>
+    <details>
+      <summary>口径、倍率和出瞳有什么关系？</summary>
+      <p><b>放大倍数 = 望远镜有效焦距 ÷ 目镜焦距。</b>例如 1,250 mm 配 5 mm 目镜就是 250 倍。使用巴洛镜或减焦镜时，先换算有效焦距。</p>
+      <p><b>出瞳直径 = 口径 ÷ 放大倍数。</b>254 mm 的望远镜放大 250 倍，出瞳约 1.02 mm。若出瞳比人的瞳孔大，一部分光进不了眼睛。</p>
+      <p>提高倍率会让目镜里的天空背景变暗，有时反而容易找到暗星。但倍率太高时，星点也会被放大成斑。图线只展示模型趋势，不能据此认定某一倍率最适合你的望远镜。</p>
+    </details>
+    <details>
+      <summary>镜型、镀膜和洁净度怎样选？</summary>
+      <p>选择最接近的光路。模型对中央遮挡、镜面反射和镜片透光做了简化，马卡等未列出的镜型若借用类似光路，结果只宜参考。</p>
+      <ul>
+        <li><b>牛顿反射镜：</b>两次反射，副镜直径按口径的 20% 计算。</li>
+        <li><b>折射镜：</b>无中央遮挡，按四个透光率为 99% 的空气–玻璃界面计算，不使用反射率选项。</li>
+        <li><b>施卡镜：</b>两次反射、两个 99% 透光界面，中央遮挡按直径的 35% 计算。</li>
+      </ul>
+      <p>反射率指单面，两个 88% 的镜面合计约为 77%。所有镜型均计入目镜 94% 的透过率，折射镜和施卡镜另计 97% 的天顶镜反射率。洁净度三档分别假定额外损失 0%、15%、30%，不是实测值。</p>
+    </details>
+    <details>
+      <summary>肉眼极限星等和 SQM，该用哪个？</summary>
+      <p>优先填你在当晚暗适应后，靠肉眼能辨认的天顶附近最暗恒星的星等（NELM）。如果只有天光亮度计读数，就切换到 SQM。两者只选一项。</p>
+      <p>SQM 测的是每平方角秒的天空亮度，数值越大，天空越暗。下表是模型的粗略换算，不同人的实际目视极限可能不同。</p>
+      <table><tbody>
+        <tr><th scope="row">SQM</th><td>19.0</td><td>20.0</td><td>21.0</td><td>22.0</td></tr>
+        <tr><th scope="row">肉眼星等</th><td>4.9</td><td>5.7</td><td>6.4</td><td>7.0</td></tr>
+      </tbody></table>
+    </details>
+    <details>
+      <summary>视宁度和透明度有什么不同？</summary>
+      <p><b>视宁度</b>描述大气扰动让星点扩散的程度。这里填星斑的角直径，单位是角秒，数值越小越好。照片里的星点半高全宽（FWHM）还会受对焦、光学和跟踪影响，只能作参考，不能直接填像素数。</p>
+      <p><b>大气消光系数</b>表示星光每经过一个单位大气质量变暗多少星等；数值越大，损失越多。不清楚时可先用 0.3。星点很稳定的夜晚，空气未必通透。</p>
+    </details>
+    <details>
+      <summary>目标高度和恒星颜色怎么填？</summary>
+      <p><b>地平高度</b>从地平线往上量，正头顶为 90°。旧版用天顶距，二者相加等于 90°。例如高度 60° 对应天顶距 30°。靠近地平线时，模型对大气路径的近似会变差。</p>
+      <p><b>色指数 B−V</b>是星表中 B 波段星等减去 V 波段星等。蓝星可为负值，白星接近 0，偏红的恒星常大于 1。暂时不知道可保留 0。</p>
+    </details>
+    <details>
+      <summary>为什么瞳孔变小，计算结果反而更好？</summary>
+      <p>关键在于<b>肉眼极限星等是否保持不变</b>。假设两个人在同一片夜空下，肉眼都刚好能看到 6 等星。瞳孔较小的人接收到的光更少，却能看到同样暗的星，模型就推断他对暗光更敏感。</p>
+      <p>换到高倍率，若望远镜的出瞳比两人的瞳孔都小，两人都能接收完整光束，这个假设就会抬高小瞳孔一方的估算值。它不表示年龄越大就越能看见暗星。</p>
+      <p>有实测暗适应瞳孔直径就直接填。按年龄估算仅是经验近似，模型下限为 4 mm。目视经验另作主观修正，包含暗星搜索、余光观察等技巧，拿不准就选“一般”。</p>
+    </details>
+    <details>
+      <summary>计算依据与署名</summary>
+      <p>沿用原汉化版的 Cruxis 计算模型和默认值，年龄与 SQM 的换算结果仍取一位小数后参与计算。图线逐点使用同一模型，未模拟衍射、像差与个体视觉差异的全部影响。</p>
+      <p><a href="https://doi.org/10.1086/132629">Bradley E. Schaefer · Telescopic Limiting Magnitudes</a>（1990）。参考 <a href="https://carlin.udjat.nl/visual/Schaefer.html">Nils Olof Carlin 的讨论</a>与 Larry Bogan 的 JavaScript 实现。</p>
+      <p><a href="https://www.cruxis.com/scope/limitingmagnitude.htm">原版计算器</a> © 2008–2010 Cruxis, Robert Houdart。原汉化与修改：Fluorine Zhu（正七价的氟离子）、Lynx Zhou（电波系山猫）。</p>
+    </details>
+  </section>
+</main>
+<footer class="wrap row"><a href="../">Fluorine Zhu</a><a href="#inputs">回到计算器 ↑</a></footer>
+</body>
+</html>
