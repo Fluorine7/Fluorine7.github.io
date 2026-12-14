@@ -10,14 +10,12 @@ button:hover,a:hover{color:var(--gold)}
 img{display:block;max-width:100%}
 svg{display:block;width:20px;height:20px;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
 .symbols{width:0;height:0;position:absolute}
-header,nav,.mark,.actions,.actions a,.deck,.controls,#feature,.section-head,.filters,footer,.lightbar,#original,.nav-lab,.primary{display:flex;align-items:center}
+header,nav,.mark,.actions,.actions a,.deck,.controls,#feature,.section-head,.filters,footer,.lightbar,#original,.primary{display:flex;align-items:center}
 header{position:absolute;inset:0 0 auto;z-index:2;padding:0 var(--edge);height:88px;gap:44px;background:linear-gradient(#05050888,transparent)}
 .mark{margin-right:auto;font:24px var(--serif);letter-spacing:-.7px;gap:11px}
 .mark svg{color:var(--gold);width:35px;height:35px}
 nav{gap:36px;font-size:14px}
 nav a{padding:13px 0}
-.nav-lab{gap:5px}
-.nav-lab svg{width:15px;height:15px}
 #menu{display:none}
 #language{padding-left:26px;border-left:1px solid #ffffff54;font:13px/1.25 sans-serif;letter-spacing:.08em}
 .hero{min-height:610px;height:79vh;height:79svh;max-height:980px;padding:78px var(--edge) 56px;display:flex;align-items:center;position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid #ffffff1b}
@@ -30,12 +28,11 @@ nav a{padding:13px 0}
 h1{font:normal clamp(76px,7.8vw,150px)/1.14 var(--serif);letter-spacing:-.057em;margin:21px 0 14px -4px}
 .subtitle{font-size:clamp(16px,1.23vw,22px);letter-spacing:.09em;color:#dfddda}
 html[lang=en] .subtitle{letter-spacing:.01em}
-.actions{gap:36px;margin-top:42px}
+.actions{margin-top:42px}
 .actions a,.primary{gap:16px;font-size:15px;font-weight:500;width:max-content;min-height:48px}
 .primary{background:var(--ink);color:#171717;border-radius:40px;padding:0 23px}
 .primary:hover{color:#181818;background:var(--gold)}
-.actions a+a{gap:8px}
-.actions a+a svg,#original svg{width:17px}
+#original svg{width:17px}
 .deck{position:absolute;bottom:36px;left:var(--edge);right:var(--edge);justify-content:space-between}
 .controls{gap:12px}
 .controls button,#exit{width:45px;height:45px;border:1px solid #ffffff60;border-radius:50%;display:grid;place-items:center}
@@ -64,13 +61,14 @@ html[lang=en] h2{font:normal clamp(36px,3.2vw,60px)/1.12 var(--serif);letter-spa
 .gallery a:hover img{filter:brightness(1.2)}
 .gallery [data-id=comet] img{object-position:center 89%}
 .gallery small{color:var(--muted)}
-.project,.bio{display:grid;grid-template-columns:1fr 1fr;align-items:center;border-top:1px solid var(--rule);gap:7%}
-.project h2{margin:20px 0}
-.project p:not(.kicker),.bio p{color:#c4c2c2;max-width:32em;line-height:1.95}
-.project .primary{margin-top:26px}
-.planet{background:radial-gradient(ellipse closest-side,#14376666,transparent)}
-.planet svg{width:100%;height:auto;transition:transform .35s}
-.planet:hover svg{transform:scale(1.04)}
+.bio{display:grid;grid-template-columns:1fr 1fr;align-items:center;border-top:1px solid var(--rule);gap:7%}
+.bio p{color:#c4c2c2;max-width:32em;line-height:1.95}
+.tools.wrap{display:flex;align-items:center;flex-wrap:wrap;gap:0 22px;border-top:1px solid var(--rule);padding-block:12px;font-size:14px}
+#tools-label{font-size:13px;color:var(--muted);padding-right:22px;border-right:1px solid var(--rule)}
+.tools a{display:inline-flex;align-items:center;gap:9px;min-height:44px}
+.tools a svg:first-child{color:var(--gold);width:18px;height:18px}
+.tools a svg:last-child{width:16px;transition:transform .2s}
+.tools a:hover svg:last-child{transform:translateX(3px)}
 .bio img{width:100%;height:auto}
 .bio p{margin:18px 0}
 blockquote{font:italic 22px/1.5 var(--serif);color:#d7c5a9}
@@ -111,7 +109,7 @@ dialog::backdrop{background:black}
   h1{font-size:clamp(45px,13.4vw,80px);margin:14px 0 9px -2px}
   .subtitle{font-size:14px}
   .kicker{font-size:10px;gap:11px}
-  .actions{margin-top:25px;gap:23px}
+  .actions{margin-top:25px}
   .actions a,.primary{font-size:14px;gap:8px;min-height:44px}
   .primary{padding-inline:18px}
   .deck{bottom:23px}
@@ -124,19 +122,22 @@ dialog::backdrop{background:black}
   #feature small{font-size:11px}
   #feature svg{width:16px}
   .wrap{padding-block:40px}
+  .tools.wrap{gap:0 14px;padding-block:8px}
+  #tools-label{padding-right:14px}
+  html[lang=en] .tools.wrap{gap:0 10px;font-size:13px}
+  html[lang=en] #tools-label{padding-right:10px;font-size:12px}
   .section-head{gap:16px;flex-wrap:wrap;margin-bottom:20px}
   .filters{gap:18px;font-size:13px}
   h2{font-size:23px}
   .gallery{grid-template-columns:1fr;gap:27px}
   .gallery img{margin-bottom:4px}
-  .project,.bio{grid-template-columns:1fr;gap:26px}
-  .planet{grid-row:1;max-width:440px;margin:auto;width:100%}
-  .bio p,.project p:not(.kicker){font-size:15px}
+  .bio{grid-template-columns:1fr;gap:26px}
+  .bio p{font-size:15px}
   footer.wrap{flex-wrap:wrap;gap:12px 20px;font-size:13px;padding-block:24px}
   footer span{width:100%}
   footer a:last-child{margin-left:auto}
   .lightbar{font-size:14px;gap:12px}
   #exit{flex:none}
 }
-@media(max-width:370px){.filters{gap:11px}.controls .bar,.bar+span,#slide{display:none}.actions{gap:15px}}
+@media(max-width:370px){.filters{gap:11px}.controls .bar,.bar+span,#slide{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

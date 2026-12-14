@@ -36,7 +36,7 @@
   $('language').onclick = () => {
     lang = lang === 'zh' ? 'en' : 'zh';
     document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
-    document.title = lang === 'en' ? 'Fluorine Zhu — Astrophotography & Orbit Lab' : 'Fluorine Zhu — 天文摄影与轨道实验室';
+    document.title = lang === 'en' ? 'Fluorine Zhu — Astrophotography' : 'Fluorine Zhu — 天文摄影作品集';
     for (const el of words) el.textContent = el.dataset[lang];
     $('language').textContent = lang === 'en' ? '中文' : 'EN';
     $('language').setAttribute('aria-label',lang === 'en' ? '中文' : 'English');

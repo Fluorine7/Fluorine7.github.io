@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Fluorine Zhu — 天文摄影与轨道实验室</title>
-<meta name="description" content="Fluorine Zhu 的天文摄影作品集。探索深空影像、新智彗星与交互式卫星轨道实验室。">
+<title>Fluorine Zhu — 天文摄影作品集</title>
+<meta name="description" content="Fluorine Zhu 的天文摄影作品集。浏览星云、星系和彗星影像。">
 <meta name="theme-color" content="#090a0c">
 <meta property="og:image" content="https://fluorine7.github.io/images/NGC-1333.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2309090c'/%3E%3Cpath fill='%23f3dfbb' d='M20 0Q21 19 40 20Q21 21 20 40Q19 21 0 20Q19 19 20 0'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="portfolio.css">
-<script defer src="portfolio.js"></script>
+<link rel="stylesheet" href="portfolio.css?v=2">
+<script defer src="portfolio.js?v=2"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -22,7 +22,6 @@
   <a class="mark" href="#top" aria-label="Fluorine Zhu"><svg><use href="#spark"/></svg>Fluorine Zhu</a>
   <nav id="links">
     <a href="#Gallery" data-en="Work">摄影作品</a>
-    <a href="orbit/" class="nav-lab"><span data-en="Orbit Lab">轨道实验室</span> <svg><use href="#external"/></svg></a>
     <a href="#about" data-en="About">关于我</a>
     <a href="#contact" data-en="Contact">联系</a>
   </nav>
@@ -38,7 +37,6 @@
     <p class="subtitle" data-en="Astrophotographer based in Shenzhen, China.">天文摄影师，来自中国深圳。</p>
     <div class="actions">
       <a href="#Gallery" class="primary"><span data-en="View work">浏览作品</span><svg><use href="#arrow"/></svg></a>
-      <a href="orbit/"><span data-en="Orbit Lab">轨道实验室</span><svg><use href="#external"/></svg></a>
     </div>
   </div>
   <div class="deck">
@@ -87,31 +85,14 @@
     </a>
   </div>
 </section>
-<section class="wrap project">
-  <div>
-    <p class="kicker">Orbit Lab</p>
-    <h2 data-en="Orbit Lab">轨道实验室</h2>
-    <p data-en="Why do satellites fly east, west or over the poles? Switch between 12 orbits and see how latitude changes the direction of launch.">卫星为什么有的向东飞，有的却飞向两极？切换 12 种轨道，看看发射场纬度怎样影响入轨方向。</p>
-    <a class="primary" href="orbit/"><span data-en="Explore orbits">进入实验室</span><svg><use href="#arrow"/></svg></a>
-  </div>
-  <a class="planet" href="orbit/" aria-label="Orbit Lab">
-    <svg viewBox="0 0 520 300" fill="none" aria-hidden="true">
-      <defs>
-        <radialGradient id="earth" cx=".27" cy=".2" r=".88"><stop stop-color="#4987d1"/><stop offset=".55" stop-color="#16396c"/><stop offset="1" stop-color="#030713"/></radialGradient>
-        <clipPath id="ball"><circle cx="260" cy="150" r="100"/></clipPath>
-      </defs>
-      <g transform="rotate(-28 260 150)" stroke="#ff9b64" stroke-width="1.6">
-        <ellipse cx="260" cy="150" rx="216" ry="58" stroke-opacity=".6"/>
-        <circle cx="260" cy="150" r="100" fill="url(#earth)" stroke="#94bbfa"/>
-        <g stroke="#badaff" stroke-width=".8" opacity=".46" clip-path="url(#ball)" transform="rotate(52 260 150)">
-          <ellipse cx="260" cy="150" rx="45" ry="100"/><ellipse cx="260" cy="150" rx="81" ry="100"/>
-          <path d="M260 50v200M159 150h202M159 105Q260 127 361 105M159 195Q260 173 361 195M159 69Q260 98 361 69M159 231Q260 202 361 231"/>
-        </g>
-        <path d="M44 150a216 58 0 0 0 432 0"/><circle cx="425" cy="187.45" r="6" fill="#fff"/><circle cx="425" cy="187.45" r="13" opacity=".55"/>
-      </g>
-    </svg>
+<aside class="tools wrap" id="tools" aria-labelledby="tools-label">
+  <span id="tools-label" data-en="Astronomy tools">天文小工具</span>
+  <a href="orbit/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><ellipse cx="12" cy="12" rx="12" ry="3.8" transform="rotate(-35 12 12)"/></svg>
+    <span data-en="How satellites orbit Earth">卫星怎么飞</span>
+    <svg aria-hidden="true"><use href="#arrow"/></svg>
   </a>
-</section>
+</aside>
 <section class="wrap bio" id="about">
   <img loading="lazy" src="images/pic08_milky.webp" alt="Milky Way" width="1000" height="548">
   <div>
