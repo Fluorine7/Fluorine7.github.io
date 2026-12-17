@@ -254,7 +254,7 @@ dialog p,dialog li{margin-top:10px}
     <div class="orbit-picker">
       <span id="orbit-code" aria-hidden="true">LEO</span>
       <span id="preset-title" aria-hidden="true">低地球轨道</span><svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      <select id="orbit-select" aria-label="选择轨道类型"><optgroup label="高度与同步"><option value="leo" selected>低地球轨道 · LEO</option><option value="meo">中地球轨道 · MEO</option><option value="geo">地球静止轨道 · GEO</option><option value="igso">倾斜地球同步轨道 · IGSO</option></optgroup><optgroup label="轨道平面"><option value="polar">极轨道 · 90°</option><option value="sso">太阳同步轨道 · SSO</option><option value="equatorial">赤道轨道 · 0°</option><option value="retro">逆行轨道 · &gt;90°</option></optgroup><optgroup label="转移与椭圆"><option value="gto">地球同步转移轨道 · GTO</option><option value="molniya">闪电轨道 · 12 h</option><option value="tundra">苔原轨道 · 24 h</option><option value="parking">停泊轨道 · —</option></optgroup><option value="custom" disabled>自定义轨道</option></select>
+      <select id="orbit-select" aria-label="选择轨道类型"><optgroup label="高度与同步"><option value="leo" selected>低地球轨道 · LEO</option><option value="meo">中地球轨道 · MEO</option><option value="geo">地球静止轨道 · GEO</option><option value="igso">倾斜地球同步轨道 · IGSO</option></optgroup><optgroup label="轨道平面"><option value="polar">极轨道 · 90°</option><option value="sso">太阳同步轨道 · SSO</option><option value="equatorial">顺行赤道轨道 · 0°</option><option value="retro">逆行轨道 · &gt;90°</option></optgroup><optgroup label="转移、停泊与椭圆轨道"><option value="gto">地球同步转移轨道 · GTO</option><option value="molniya">闪电轨道 · 约 12 小时</option><option value="tundra">苔原轨道 · 约 24 小时</option><option value="parking">停泊轨道</option></optgroup><option value="custom" disabled>自定义轨道</option></select>
     </div>
     <div class="segmented">
       <button id="show-globe" class="active" aria-pressed="true"><svg class="icon i-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg> 三维地球</button>
@@ -300,14 +300,14 @@ dialog p,dialog li{margin-top:10px}
       <div><dt id="height-label">轨道高度</dt><dd><span id="metric-alt">400</span> <small>km</small></dd></div>
       <div><dt>轨道倾角</dt><dd id="metric-inc">51.6°</dd></div>
       <div><dt>绕行一圈</dt><dd id="metric-period">92.6 <small>分钟</small></dd></div>
-      <div><dt>当前速度</dt><dd id="metric-speed">7.67 <small>km/s</small></dd></div>
+      <div><dt>轨道速率</dt><dd id="metric-speed">7.67 <small>km/s</small></dd></div>
     </dl>
-    <p id="preset-description">距离近，绕得快，常用于载人、遥感和通信。</p>
+    <p id="preset-description">这颗低轨卫星绕地球一圈约需 93 分钟。</p>
   </section>
   <section class="launch-block">
     <h2><label for="site"><svg class="icon i-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10q0 5-7 12-7-7-7-12a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg> 发射场</label></h2>
     <select id="site"><option value="wenchang">文昌 · 19.65°N</option><option value="xichang">西昌 · 28.25°N</option><option value="taiyuan">太原 · 38.85°N</option><option value="jiuquan">酒泉 · 40.96°N</option><option value="kourou">库鲁 · 5.05°N</option><option value="equator">赤道 · 虚拟点</option><option value="custom">自定义位置</option></select>
-  <div id="custom-location" hidden><label>纬度<input id="custom-lat" type="number" min="-89" max="89" step="0.1" value="30"></label><label>经度<input id="custom-lon" type="number" min="-180" max="180" step="0.1" value="110"></label></div>
+  <div id="custom-location" hidden><label>纬度（北为正）<input id="custom-lat" type="number" min="-89" max="89" step="0.1" value="30"></label><label>经度（东为正）<input id="custom-lon" type="number" min="-180" max="180" step="0.1" value="110"></label></div>
     <div id="result-box" class="launch-result" role="status">
       <svg class="compass" viewBox="0 0 80 80" aria-hidden="true">
         <circle cx="40" cy="40" r="29" fill="none" stroke="#3b475e"/>
@@ -315,33 +315,35 @@ dialog p,dialog li{margin-top:10px}
         <text x="40" y="9">北</text><text x="40" y="79">南</text><text x="5" y="44">西</text><text x="75" y="44">东</text>
         <g id="needle" transform="rotate(41.3 40 40)"><path fill="currentColor" d="M40 17 46 43 40 40 34 43Z"/><path fill="#5f7187" d="M40 63 46 43 40 40 34 43Z"/></g>
       </svg>
-      <div><strong id="result-title">理想入轨方向：东北</strong><p id="result-description">可直入的倾角取决于发射场纬度。</p></div>
+      <div><strong id="result-title">北偏东 · 方位角 41.3°</strong><p id="result-description">发射场的纬度限制了能直接进入的轨道倾角。</p></div>
     </div>
   </section>
   <details class="settings">
-  <summary><svg class="icon i-adjust" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg> 调整方向与高度 <svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <summary><svg class="icon i-adjust" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg> 调整轨道参数 <svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
   <div class="settings-body"><div class="segmented"><button id="mode-target" class="active" aria-pressed="true">选倾角</button><button id="mode-direction" aria-pressed="false">选方向</button></div>
-  <div id="target-controls"><label class="range-label" for="inclination">倾角 <output id="inc-output">51.6°</output></label><input id="inclination" type="range" min="0" max="180" step="0.1" value="51.6"><label class="range-label" for="branch">南北方向<select id="branch"><option value="north">向北的一支</option><option value="south">向南的一支</option></select></label></div>
+  <div id="target-controls"><label class="range-label" for="inclination">倾角 <output id="inc-output">51.6°</output></label><input id="inclination" type="range" min="0" max="180" step="0.1" value="51.6"><label class="range-label" for="branch">飞行方向<select id="branch"><option value="north">向北飞行</option><option value="south">向南飞行</option></select></label></div>
   <div id="direction-controls" hidden><label class="range-label" for="azimuth">方位角 <output id="az-output">90° · 正东</output></label><input id="azimuth" type="range" min="0" max="360" step="1" value="90"><div class="cardinal"><button data-az="0">北</button><button data-az="90">东</button><button data-az="180">南</button><button data-az="270">西</button></div></div>
-  <div class="height-fields"><label for="altitude">近地点 <small>km</small><input id="altitude" type="number" min="200" max="36000" step="50" value="400"></label><label for="apogee">远地点 <small>km</small><input id="apogee" type="number" min="200" max="70000" step="50" value="400"></label></div><button id="make-circular" class="plain-button">令远地点 = 近地点</button><label class="rotation-label"><input id="rotation" type="checkbox" checked>地球自转</label><p class="field-note">方位角从北顺时针量；这里用入轨速度方向作简化。</p></div>
+  <div class="height-fields"><label for="altitude">近地点 <small>km</small><input id="altitude" type="number" min="200" max="36000" step="50" value="400"></label><label for="apogee">远地点 <small>km</small><input id="apogee" type="number" min="200" max="70000" step="50" value="400"></label></div><button id="make-circular" class="plain-button">将远地点降至近地点高度</button><label class="rotation-label"><input id="rotation" type="checkbox" checked>地球自转</label><p class="field-note">从正北起顺时针量，正东是 90°。这里的方位角表示在轨飞行方向，不是火箭离开发射台时的朝向。</p></div>
   </details>
 <details class="knowledge">
-  <summary><svg class="icon i-book" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 3 5v14q5-2 9 1 4-3 9-1V5q-5-2-9 1v14"/></svg> 理解这个轨道 <svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+  <summary><svg class="icon i-book" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 3 5v14q5-2 9 1 4-3 9-1V5q-5-2-9 1v14"/></svg> 看懂这条轨道 <svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
   <div class="knowledge-body"><p id="detail-text"></p><p id="shape-note"></p><p id="site-geometry"></p>
-  <p>星下点范围：<span id="lat-range"></span>。星下点是卫星正下方的位置。</p></div>
+  <p>卫星正下方的地面位置叫作星下点。<span id="lat-range"></span></p></div>
   </details>
 <div class="inspector-foot"><span>示例参数 · 理想模型</span><button id="model-open">模型与来源 ↗</button></div>
 </aside>
 </main>
 <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-top"><h2 id="help-title">怎么观察轨道？</h2><button data-close="help-dialog" aria-label="关闭说明"><svg class="icon i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><ol>
-  <li>点轨道名称切换轨道，按 <b>▶</b> 播放。</li>
-  <li>单指拖动地球，双指缩放；切到“地面轨迹”看卫星从哪里经过。</li>
-  <li>换发射场，看理想入轨方向怎样变化。</li></ol><p class="help-key">低轨 / 中轨说高度；极轨说倾角；太阳同步说时间关系。它们可以同时成立。</p><p class="muted">画布外可上下滑动页面。选中地球后，方向键旋转，空格播放或暂停。</p></dialog>
+  <li>点左上方的轨道名称选择示例，按 <b>▶</b> 播放。</li>
+  <li>拖动地球改变视角，用滚轮或双指缩放。切到“地面轨迹”，看卫星飞过哪些地方。</li>
+  <li>保持倾角不变，换一个发射场，看看罗盘指向哪里。</li></ol><p class="help-key">同一条轨道可以有好几个名字。比如，选“太阳同步轨道”：按高度看，它是低轨；按飞行方向看，它又是逆行轨道。</p><p class="muted">手机上，在地球图外滑动可滚动页面。用键盘选中地球图后，按方向键调整视角，按空格播放或暂停。</p></dialog>
 <dialog id="model-dialog" aria-labelledby="model-title"><div class="dialog-top"><h2 id="model-title">模型与来源</h2><button data-close="model-dialog" aria-label="关闭模型说明"><svg class="icon i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
-  <p>球形地球、圆/椭圆二体轨道。高度按真实比例显示，忽略大气和摄动；白点表示已在轨的卫星。</p>
-  <p>罗盘正上方是北，方位角从北顺时针量。方向关系：<b>cos i = cos φ · sin A</b>。用发射场纬度近似入轨纬度，未模拟上升段和转弯。几何满足不代表真实航路或运载能力满足。</p>
-  <p>SSO 倾角用一阶 J₂ 公式计算，动画不显示长期进动。GTO 等转移轨道只显示轨道形状，不模拟发动机点火。</p>
-  <p>停泊、地月转移、逃逸和日心轨道属于不同任务阶段或引力环境。这里的动画只演示闭合地球轨道。</p>
+  <p>动画从卫星已经入轨时开始。地球视为球体，轨道和地球按同一比例绘制，白点只标示卫星的位置。计算只考虑地球的中心引力，忽略空气阻力等影响。</p>
+  <p><b>倾角 i</b> 表示轨道相对赤道面的倾斜程度和绕行方向。0° 是沿赤道向东飞，90° 是飞越两极，180° 是沿赤道向西飞。倾角相同的轨道，仍然可以在不同经度穿过赤道。</p>
+  <p><b>罗盘怎么看？</b> 假设轨道平面经过发射场。取卫星飞过发射场上空时的速度方向（相对于地心惯性系），将它投影到当地水平面。这个方向从正北顺时针量出的角度就是方位角 A。若发射场纬度为 φ，则 <b>cos i = cos φ · sin A</b>。</p>
+  <p>这里仅判断轨道平面能否经过发射场。实际发射还要考虑地球自转、火箭性能和航路安全。动画不模拟火箭的上升和转弯过程，白点的起始位置也不一定在发射场上空。</p>
+  <p>太阳同步轨道的倾角用地球赤道隆起引起的轨道进动公式（一阶 J₂ 近似）估算。动画只演示三圈，不显示长期进动，也不模拟变轨点火。</p>
+  <p>关闭“地球自转”只是为了对照观察，不会改变轨道参数。轨道速率始终以地心惯性系为准。</p>
   <ul>
   <li><a href="https://www.esa.int/Enabling_Support/Space_Transportation/Types_of_orbits" target="_blank" rel="noopener">ESA：轨道类型</a></li>
   <li><a href="https://science.nasa.gov/earth/earth-observatory/catalog-of-earth-satellite-orbits/" target="_blank" rel="noopener">NASA：地球卫星轨道</a></li>
@@ -462,28 +464,28 @@ const SITES={
  taiyuan:{name:'太原',lat:38.85,lon:111.61,note:'位于较高纬度；能否执行某任务还要看航路、火箭与地面设施。'},
  jiuquan:{name:'酒泉',lat:40.96,lon:100.29,note:'内陆发射场，承担载人等任务；选址不只有“自转更快”一个标准。'},
  kourou:{name:'库鲁',lat:5.05,lon:-52.80,note:'靠近赤道，向东自转速度较大，适合低倾角和地球同步转移任务。'},
- equator:{name:'赤道实验点',lat:0,lon:110,note:'虚拟地点：用来理解赤道轨道与地球静止轨道的理想几何。'},
+ equator:{name:'赤道虚拟点',lat:0,lon:110,note:'虚拟地点：用来理解赤道轨道与地球静止轨道的理想几何。'},
  custom:{name:'自定义点',lat:30,lon:110,note:'可输入南北纬度与经度；地理点不代表现实中存在发射设施。'}
 };
 const syncH=M.synchronousRadius-M.R;
 const halfA=Math.cbrt(M.MU*((86164.0905/2)/(2*Math.PI))**2);
 const PRESETS={
- leo:{code:'LEO',name:'低地球轨道',sub:'载人 · 遥感 · 通信',hp:400,ha:400,inc:51.6,description:'通常指高度约 2,000 km 以下的地球轨道。这里选 400 km、倾角 51.6° 的圆轨道作示例：一圈约 93 分钟。距离近，却不能让单颗卫星持续停在某地上空。'},
- meo:{code:'MEO',name:'中地球轨道',sub:'典型导航轨道',hp:23222,ha:23222,inc:56,description:'大致位于低轨与地球同步高度之间。这里借用 Galileo 的典型高度 23,222 km 和倾角 56°，只演示一颗卫星。真实导航依靠多颗卫星组成星座。'},
- geo:{code:'GEO',name:'地球静止轨道',sub:'同一地面方向',hp:syncH,ha:syncH,inc:0,description:'高度约 35,786 km，赤道上的顺行圆轨道，一圈等于一个恒星日。选“跟随地球”，你会发现卫星相对地面几乎不动。非赤道发射场通常先进入转移轨道，再消除倾角。'},
- igso:{code:'IGSO',name:'倾斜地球同步轨道',sub:'同步 ≠ 静止',hp:syncH,ha:syncH,inc:55,description:'也是一个恒星日一圈，但轨道平面倾斜。卫星相对地面南北摆动，圆轨道的星下点会画出“8”字。它属于地球同步轨道 GSO，却不属于地球静止轨道 GEO。'},
- polar:{code:'POLAR',name:'极轨道',sub:'经过南北两极',hp:600,ha:600,inc:90,description:'倾角为 90°，轨道平面经过地球自转轴。地球在轨道下方转动，不同经度依次经过轨道下方。极轨描述的是平面方向，并不限定某个高度。'},
- sso:{code:'SSO',name:'太阳同步轨道',sub:'相近地方太阳时',hp:600,ha:600,inc:M.sunSyncInclination(600),description:'这里选 600 km 近圆轨道，并用一阶 J₂ 公式求出约 97.8° 的倾角。地球赤道隆起使轨道平面缓慢进动，与地球公转配合，保持相近地方太阳时。动画只显示短期几何，不模拟全年进动。'},
- gto:{code:'GTO',name:'地球同步转移轨道',sub:'通往高轨的中转',hp:200,ha:syncH,inc:28.25,description:'一头低、一头高的椭圆轨道；本例为 200 × 35,786 km。到达远地点后仍需点火抬升近地点，并按需调整倾角，才可能进入 GEO。这里播放三圈是展示几何，不表示真实任务一定等三圈。'},
- molniya:{code:'MOLNIYA',name:'闪电轨道',sub:'约半个恒星日',hp:600,ha:2*halfA-(M.R+600)-M.R,inc:63.4349488,north:true,description:'典型大椭圆轨道，倾角约 63.4°、周期约 12 小时。远地点安排在北半球，卫星在那里移动较慢，适合长时间服务高纬地区。动画会正确表现近地点快、远地点慢。'},
- tundra:{code:'TUNDRA',name:'苔原轨道',sub:'椭圆地球同步',hp:M.synchronousRadius*.75-M.R,ha:M.synchronousRadius*1.25-M.R,inc:63.4349488,north:true,description:'与闪电轨道有相似的高纬服务思路，但周期为一个恒星日，也属于地球同步轨道。本例取偏心率 0.25、倾角约 63.4°，说明“同步”既不要求圆形，也不意味着静止。'},
- equatorial:{code:'i = 0°',name:'赤道轨道',sub:'轨道就在赤道平面',hp:600,ha:600,inc:0,description:'这里演示倾角 0° 的顺行赤道低轨。星下点始终在赤道上，但卫星绕得远快于地球，所以不是静止轨道。把发射场切到“赤道实验点”，再看直接入轨的条件。'},
- retro:{code:'i = 120°',name:'逆行轨道',sub:'与地球自转相反',hp:600,ha:600,inc:120,description:'倾角大于 90°，具有向西的绕行分量。本例 120° 的星下点最高只到南北纬 60°；并非倾角越大就越接近两极。顺行与逆行描述方向，不限定高度和形状。'},
- parking:{code:'PARKING',name:'停泊轨道',sub:'等待下一次点火',hp:200,ha:200,inc:28.25,description:'“停泊”描述的是任务阶段，不是一种固定高度或倾角。这里用 200 km 圆轨道示意：先暂时入轨，再等待合适的位置和时间点火，进入转移轨道或离开地球。'}
+ leo:{code:'LEO',name:'低地球轨道',sub:'载人 · 遥感 · 通信',hp:400,ha:400,inc:51.6,description:'低地球轨道的高度通常在 2,000 km 以下。切到“地面轨迹”看一看：卫星绕行一圈的工夫，地球已经向东转了约 23°，所以它下一次向北飞越赤道的位置也向西移了约 23°。'},
+ meo:{code:'MEO',name:'中地球轨道',sub:'典型导航轨道',hp:23222,ha:23222,inc:56,description:'中地球轨道位于低轨和地球静止轨道的高度之间。本例采用欧洲伽利略导航卫星的典型参数：高度 23,222 km，倾角 56°。多颗卫星分布在不同的轨道平面上，让地面用户能同时接收多颗卫星的信号。'},
+ geo:{code:'GEO',name:'地球静止轨道',sub:'同一地面方向',hp:syncH,ha:syncH,inc:0,description:'卫星在赤道上空约 35,786 km 处，自西向东沿圆轨道飞行。它绕地球一圈的时间恰好等于地球自转一圈的时间，约 23 小时 56 分钟，叫作一个恒星日。切换“从太空看”和“跟随地球”，比较卫星的位置。'},
+ igso:{code:'IGSO',name:'倾斜地球同步轨道',sub:'同步 ≠ 静止',hp:syncH,ha:syncH,inc:55,description:'“地球同步”指卫星的绕行周期等于地球的自转周期。本例的轨道是圆形的，但相对赤道面倾斜了 55°。从地面看，卫星既会南北往返，也会东西摆动。切到“地面轨迹”，就能看出它和地球静止卫星的区别。'},
+ polar:{code:'POLAR',name:'极轨道',sub:'经过南北两极',hp:600,ha:600,inc:90,description:'这条轨道的倾角是 90°，轨道平面包含地球自转轴。卫星绕行时，地球也在自转，所以卫星每圈都能飞过不同的地区。“极轨”描述的是轨道方向，与高度无关。'},
+ sso:{code:'SSO',name:'太阳同步轨道',sub:'相近地方太阳时',hp:600,ha:600,inc:M.sunSyncInclination(600),description:'这里用的是当地平太阳时，不是时区规定的钟表时间。假如卫星向北飞越赤道时是当地上午 10 点，下一圈向北飞越赤道时，虽然经度变了，当地仍是上午 10 点左右。这便于在相近的光照条件下比较影像。地球赤道略微隆起，使这条轨道的平面每天向东转约 1°，恰好跟上地球公转的节奏。动画只演示短期运动。'},
+ gto:{code:'GTO',name:'地球同步转移轨道',sub:'通往高轨的中转',hp:200,ha:syncH,inc:28.25,description:'这是一条过渡用的椭圆轨道。本例的近地点高度为 200 km，远地点高度约为 35,786 km。要进入地球静止轨道，还要抬高近地点，使轨道变圆，并把倾角调到 0°。抬高近地点通常要在远地点附近加速，调整倾角则要选在轨道穿过赤道面的位置。'},
+ molniya:{code:'MOLNIYA',name:'闪电轨道',sub:'约半个恒星日',hp:600,ha:2*halfA-(M.R+600)-M.R,inc:63.4349488,north:true,description:'闪电轨道的倾角约为 63.4°，绕行一圈约需半个恒星日（约 12 小时）。切到“地面轨迹”，可以看到相邻两圈到达远地点时，星下点的经度相差 180°，因为半个恒星日里地球正好自转了半圈。'},
+ tundra:{code:'TUNDRA',name:'苔原轨道',sub:'椭圆地球同步',hp:M.synchronousRadius*.75-M.R,ha:M.synchronousRadius*1.25-M.R,inc:63.4349488,north:true,description:'苔原轨道也是椭圆形的，周期却是一个恒星日，约为闪电轨道的两倍。因此它属于地球同步轨道。切到“地面轨迹”，可以看到卫星每圈都沿着同一条地面轨迹飞行。'},
+ equatorial:{code:'i = 0°',name:'赤道轨道',sub:'轨道就在赤道平面',hp:600,ha:600,inc:0,description:'赤道轨道与赤道面重合。顺行时倾角为 0°，逆行时为 180°。本例是高度 600 km 的顺行圆轨道，卫星绕行一圈比地球自转一圈快得多。试着把发射场换成“赤道 · 虚拟点”。'},
+ retro:{code:'i = 120°',name:'逆行轨道',sub:'与地球自转相反',hp:600,ha:600,inc:120,description:'从北极上方看，地球逆时针自转，逆行卫星则顺时针绕地球飞行。倾角为 120° 和 60° 的两条轨道都能到达南北纬 60°，但一条向西绕行，另一条向东。'},
+ parking:{code:'PARKING',name:'停泊轨道',sub:'等待下一次点火',hp:200,ha:200,inc:28.25,description:'“停泊”说的是轨道的用途，没有规定高度或倾角。本例先进入 200 km 高的圆轨道，等到合适的位置再点火加速，就可以把远地点抬高。动画只演示等待期间的飞行。'}
 };
 
-const SHORT={leo:'距离近，绕得快，常用于载人、遥感和通信。',meo:'比低轨看得更广，是导航卫星常用的高度。',geo:'相对地面固定，适合持续通信和气象观测。',igso:'与地球同步，却不静止；地面轨迹呈“8”字。',polar:'经过南北两极，地球自转把不同经度送到下方。',sso:'以相近的地方太阳时过境，便于比较地表影像。',gto:'先进入椭圆轨道，再点火转入地球静止轨道。',molniya:'在北半球远地点附近缓慢飞行，服务高纬地区。',tundra:'一天绕行一圈的椭圆轨道，在高纬上空停留更久。',equatorial:'始终在赤道平面绕行，但不一定相对地面静止。',retro:'逆着地球自转绕行；本例最北到北纬60°。',parking:'暂时入轨，等待下一次点火。'};
-const GROUPS=[['高度与同步',['leo','meo','geo','igso']],['轨道平面',['polar','sso','equatorial','retro']],['转移与椭圆',['gto','molniya','tundra','parking']]];
+const SHORT={leo:'这颗低轨卫星绕地球一圈约需 93 分钟。',meo:'同一时刻，中轨卫星能看到的地面范围比低轨卫星更大。',geo:'卫星一直在飞，从地面看却停在同一个方向。',igso:'绕行周期与地球自转周期相同，星下点却会画出“8”字。',polar:'每圈都飞过南北两极上空，经过的经度却会改变。',sso:'卫星每次向北飞越赤道时，当地的太阳时都大致相同。',gto:'先让远地点达到地球静止轨道的高度，再抬高近地点。',molniya:'卫星在北半球的远地点附近飞得慢，能长时间覆盖高纬地区。',tundra:'和闪电轨道一样，卫星在远地点附近停留得更久。',equatorial:'卫星始终在赤道上空，但未必相对地面静止。',retro:'倾角超过 90° 就是逆行，倾角越大反而离两极越远。',parking:'火箭上面级和载荷先绕地球飞行，等到合适的时机再点火。'};
+const GROUPS=[['高度与同步',['leo','meo','geo','igso']],['轨道平面',['polar','sso','equatorial','retro']],['转移、停泊与椭圆轨道',['gto','molniya','tundra','parking']]];
 const SHORTNAME={leo:'低地球轨道',meo:'中地球轨道',geo:'地球静止',igso:'倾斜地球同步',polar:'极轨',sso:'太阳同步',equatorial:'赤道轨道',retro:'逆行轨道',gto:'同步转移',molniya:'闪电轨道',tundra:'苔原轨道',parking:'停泊轨道'};
 const SHORTCODE={leo:'LEO',meo:'MEO',geo:'GEO',igso:'IGSO',polar:'90°',sso:'SSO',equatorial:'0°',retro:'>90°',gto:'GTO',molniya:'12 h',tundra:'24 h',parking:'—'};
 function homeCamera(basis,site,orb){
@@ -871,7 +873,8 @@ function dirName(a){
   for(const [angle,name] of [[90,'正东'],[180,'正南'],[270,'正西']]) {
     if(Math.abs(a-angle)<.05) return name;
   }
-  return ['东北','东南','西南','西北'][Math.floor(a/90)];
+  // Name the nearer cardinal first, e.g. 351.7° is just west of north.
+  return ['北偏东','东偏北','东偏南','南偏东','南偏西','西偏南','西偏北','北偏西'][Math.floor(a/45)];
 }
 function orbitKind(i){
   if(Math.abs(i-90)<.05) return '极轨';
@@ -909,30 +912,34 @@ function update(){
   $('inclination').value=inc;
   $('inc-output').textContent=`${inc.toFixed(1)}°`;
   $('branch').value=state.branch;
+  $('branch').closest('label').hidden=!reachable || Math.abs(Math.cos(az*M.D))<1e-7;
   $('orbit-type').textContent=orbitKind(inc);
   $('metric-inc').textContent=`${inc.toFixed(1)}°`;
   $('metric-period').innerHTML=periodText(orb.T);
   const circular=orb.e<1e-6;
   $('metrics').classList.toggle('ellipse',!circular);
-  $('height-label').textContent=circular?'轨道高度':'近地点 / 远地点';
+  $('height-label').textContent=circular?'轨道高度':'近地点高度 / 远地点高度';
   $('metric-alt').textContent=circular?fmt(state.hp):`${fmt(state.hp)} / ${fmt(state.ha)}`;
-  $('lat-range').textContent=`南北纬 ${M.latitudeLimit(inc).toFixed(1)}°`;
+  const limit=M.latitudeLimit(inc);
+  const latitude=limit.toFixed(1);
+  $('lat-range').textContent=limit<1e-6?'本例中，星下点始终在赤道上。':
+    Math.abs(limit-90)<1e-6?'本例中，星下点会经过南北两极。':
+    `本例中，星下点最北到北纬 ${latitude}°，最南到南纬 ${latitude}°。`;
   $('altitude').value=Math.round(state.hp);
   $('apogee').value=Math.round(state.ha);
-  $('site-geometry').textContent=`${currentSite.name}：此纬度地面自转的东向速度约 ${fmt(M.rotationSpeed(currentSite.lat))} m/s。`;
-  $('shape-note').textContent=circular?'圆轨道：高度与速度不变。':`椭圆轨道：近地点 ${orb.vp.toFixed(2)} km/s，远地点 ${orb.va.toFixed(2)} km/s。`;
+  $('site-geometry').textContent=`在${currentSite.name}所在的纬度，地面随地球自转向东运动，速率约为 ${fmt(M.rotationSpeed(currentSite.lat))} m/s。越靠近赤道，向东发射时越能借助地球自转。`;
+  $('shape-note').textContent=circular?'在圆轨道上，卫星的高度和速率保持不变，飞行方向却在不断改变。':`卫星在近地点飞得最快（${orb.vp.toFixed(2)} km/s），在远地点飞得最慢（${orb.va.toFixed(2)} km/s）。`;
   const min=Math.abs(currentSite.lat);
   const interval=`${compactAngle(min)}°–${compactAngle(180-min)}°`;
   $('result-box').classList.toggle('warning',!reachable);
   $('needle').setAttribute('transform',`rotate(${reachable?az:0} 40 40)`);
-  $('result-title').textContent=reachable?`理想入轨：${dirName(az)} ${az.toFixed(1)}°`:'需转移或改变轨道平面';
-  $('result-description').textContent=reachable?`可直接入轨的倾角：${interval}`:`目标倾角 ${inc.toFixed(1)}° 不在可直入范围 ${interval} 内。`;
+  $('result-title').textContent=reachable?`${dirName(az)} · 方位角 ${az.toFixed(1)}°`:'需调整轨道平面';
+  $('result-description').textContent=reachable?`仅考虑几何条件，直接入轨的倾角范围为 ${interval}。`:`目标倾角 ${inc.toFixed(1)}° 不在直接入轨范围（${interval}）内。可先入轨，再改变倾角。`;
   const preset=PRESETS[state.preset];
   $('orbit-select').value=state.preset;
   $('orbit-code').textContent=preset?preset.code:'CUSTOM';
   $('preset-title').textContent=preset?preset.name:'自定义轨道';
-  $('preset-description').textContent=preset?SHORT[state.preset]:'改变一个参数，观察轨道怎样变化。';
-  $('detail-text').textContent=preset?preset.description:'高度决定轨道尺度，倾角决定轨道平面；近远地点之差决定椭圆有多扁。';
+  $('detail-text').textContent=preset?preset.description:'近地点和远地点一样高时，轨道是圆形的。固定近地点高度，再升高远地点，轨道就会越来越长，绕行一圈的时间也会增加。改变倾角，可以观察星下点能到达哪些纬度。';
   updateFrame();
   updateDynamic();
 }
@@ -943,14 +950,18 @@ function updateFrame(){
   $('frame-wrap').hidden=map;
   $('orbit-key').textContent=map?'地面轨迹':'轨道';
   $('sat-key').textContent=map?'星下点':'卫星';
-  let caption=map?'白点是卫星正下方的位置，橙线为三圈地面轨迹。':
-    state.frame==='inertial'?'从太空看，轨道平面固定，地球在下方自转。':'跟随地球，看轨道相对地面怎样移动。';
+  let caption=map?'白点是星下点，橙线是卫星绕行三圈时留下的地面轨迹。':
+    state.frame==='inertial'?'在这个模型中，轨道平面固定，地球在自转。':'视角随地球一起转，观察卫星相对地面的位置变化。';
   if(state.rotation && state.preset==='geo' && (state.frame==='earth'||map))
-    caption=map?'GEO 的星下点固定，地面轨迹接近一个点。':'跟随地球：GEO 卫星相对地面保持不动。';
+    caption=map?'地球静止卫星的星下点固定在赤道上，地面轨迹就是一个点。':'视角随地球一起转，地球静止卫星看起来就停在原地。';
   if(state.rotation && state.preset==='igso' && map)
-    caption='圆形倾斜同步轨道的星下点呈“8”字。';
-  if(!state.rotation) caption=map?'地球自转已暂停，三圈地面轨迹重合。':'地球自转已暂停，观察卫星怎样绕地球飞行。';
+    caption='星下点每个恒星日画出一个“8”字，三圈的轨迹重合。';
+  if(!state.rotation) caption=map?'地球自转已暂停，三圈地面轨迹重合。':'地球自转已暂停。重新开启自转，看看地面轨迹有什么变化。';
+  if(!state.rotation && state.preset==='geo') caption='关闭自转后，卫星仍在绕地球飞行，所以它不再相对地面静止。';
   $('view-caption').textContent=caption;
+  $('preset-description').textContent=state.rotation || !['leo','geo','igso','polar','sso','molniya','tundra'].includes(state.preset)
+    ? SHORT[state.preset] || '改变一个参数，观察轨道怎样变化。'
+    : '已暂停地球自转。下方的轨道说明以地球正常自转为前提。';
   dirty=true;
 }
 function showView(view){

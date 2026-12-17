@@ -42,15 +42,15 @@
       const value = id === 'aperture' ? apertureMM / scale : number(id);
       if (!Number.isFinite(value) || value < min || value > max) {
         field.setAttribute('aria-invalid','true');
-        problems.push(id === 'aperture' ? '口径须在 1–5,000 mm 范围内' : name+'请填 '+min+' 至 '+max);
+        problems.push(id === 'aperture' ? '口径须在 1–5,000 mm 范围内' : name+'：请填写 '+min+' 至 '+max);
       } else params[id] = value;
     }
     if (params.aperture !== undefined) params.aperture = apertureMM;
     $('zenith').textContent = params.altitude == null ? '—' : clampDigits(90-params.altitude)+'°';
     if (sky === 'sqm' && params.sqm != null) params.nelm = nelmFromSqm(params.sqm);
     if (eye === 'age' && params.age != null) params.pupil = pupilFromAge(params.age);
-    note('sky-hint',sky === 'sqm' && params.nelm != null ? '折合天顶肉眼极限约 '+params.nelm.toFixed(1)+' 等' : '');
-    note('eye-hint',eye === 'age' && params.pupil != null ? '估算暗适应瞳孔直径 '+params.pupil.toFixed(1)+' mm' : '');
+    note('sky-hint',sky === 'sqm' && params.nelm != null ? '天顶附近的肉眼极限约为 '+params.nelm.toFixed(1)+' 等' : '');
+    note('eye-hint',eye === 'age' && params.pupil != null ? '暗适应后的瞳孔直径约为 '+params.pupil.toFixed(1)+' mm' : '');
     note('problems',problems.join('；'));
     return problems.length ? null : params;
   }
@@ -103,14 +103,14 @@
     const gain=result.limit-data.nelm;
     $('limit').textContent=score;
     $('mini-score').textContent=score+' 等';
-    $('interpret').textContent='星等数值越大，能看见的恒星越暗。';
+    $('interpret').textContent='极限星等越大，能看见的恒星就越暗。';
     $('exit-pupil').textContent=result.exitPupil.toFixed(2)+' mm';
     $('efficiency').textContent=(100*result.transmission).toFixed(1)+'%';
     $('gain').textContent=(gain>0?'+':'')+gain.toFixed(1)+' 等';
     const hints=[];
-    if (result.exitPupil>data.pupil+1e-8) hints.push('出瞳大于瞳孔，实际利用的口径约 '+clampDigits(Number(result.workingAperture.toFixed(1)))+' mm。');
+    if (result.exitPupil>data.pupil+1e-8) hints.push('出瞳比瞳孔大，部分光进不了眼睛。有效口径约为 '+clampDigits(Number(result.workingAperture.toFixed(1)))+' mm。');
     if (data.altitude<15) hints.push('目标接近地平线，消光估算误差较大。');
-    if (data.power*data.seeing>900) hints.push('当前倍率下，模型已计入视宁度造成的星斑扩散损失。');
+    if (data.power*data.seeing>900) hints.push('在这个倍率下，大气扰动使星点看起来更分散，暗星更难辨认。');
     note('advice',hints.join(''));
     if (!keepScale) {
       range.min=Math.max(1,Math.min(Math.floor(data.power),Math.round(data.aperture/10)));
