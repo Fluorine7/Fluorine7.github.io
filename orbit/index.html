@@ -35,6 +35,9 @@ h1{font-size:19px;letter-spacing:1px;font-weight:640}
 .brand span{font:12px var(--mono);letter-spacing:2.5px;color:var(--quiet);border-left:1px solid #435065;padding-left:16px;margin-left:4px}
 .header-actions{gap:12px}
 .header-actions button{min-height:42px;padding:0 10px;font-size:13px}
+.home-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding-left:16px;font-size:14px;white-space:nowrap;color:var(--dim);text-decoration:none;position:relative}
+.home-link::before{content:"";position:absolute;left:0;height:18px;border-left:1px solid var(--line)}
+.home-link:hover,.home-link:focus-visible{color:var(--accent)}
 .workspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,28vw,436px);height:calc(100vh - var(--head));height:calc(100dvh - var(--head));min-height:610px}
 .scene{position:relative;isolation:isolate;min-width:0;display:flex;flex-direction:column;padding:22px var(--pad) 18px;background:radial-gradient(ellipse at 49% 47%,#101e36 0%,#090f1c 54%,#070b13 84%)}
 .scene::before{content:"";position:absolute;inset:0;z-index:-1;background-image:var(--stars);mask-image:linear-gradient(transparent,#000 18%,#000 75%,transparent);opacity:.8}
@@ -181,6 +184,8 @@ dialog p,dialog li{margin-top:10px}
 }
 @media(max-width:590px){
   #help-open span,#lap{display:none}
+  .home-link{padding-left:10px;gap:4px;font-size:13px}
+  .brand span{display:none}
   #speed{transform:scale(.9);transform-origin:right center;padding-left:0}
   #rewind{width:28px}
   .metrics:not(.ellipse) dd small{display:block;font-size:12px;margin-top:2px}
@@ -194,7 +199,7 @@ dialog p,dialog li{margin-top:10px}
   .metrics.ellipse>div:last-child dd small,.metrics.ellipse>div:nth-child(3) dd small{display:inline}
 }
 @media(max-width:420px){
-  .scene-toolbar .icon:not(.i-down),.brand span{display:none}
+  .scene-toolbar .icon:not(.i-down){display:none}
   .scene-toolbar .segmented button{padding:0 11px}
   .playbar{gap:5px}
   .orbit-picker{font-size:20px}
@@ -202,6 +207,7 @@ dialog p,dialog li{margin-top:10px}
   #time-text{font-size:13px}
 }
 @media(max-width:365px){
+  #reset-all span{display:none}
   .scene-toolbar .segmented button{font-size:12px;padding:0 7px}
   .orbit-picker{font-size:18px}
   .map-key{justify-content:center}
@@ -237,8 +243,9 @@ dialog p,dialog li{margin-top:10px}
     <h1>卫星怎么飞</h1><span>天文小工具</span>
   </a>
   <div class="header-actions">
-    <button id="reset-all"><svg class="icon i-reset" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.4 7M4 4v6h6"/></svg> 重置</button>
+    <button id="reset-all" aria-label="重置"><svg class="icon i-reset" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.4 7M4 4v6h6"/></svg> <span>重置</span></button>
     <button id="help-open" aria-label="使用说明" aria-haspopup="dialog"><svg class="icon i-help" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.2c-1.2.9-2 1.4-2 3M12 17h.01"/></svg> <span>使用说明</span></button>
+    <a class="home-link" href="../" aria-label="返回首页"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>首页</a>
   </div>
 </header>
 <main class="workspace">
