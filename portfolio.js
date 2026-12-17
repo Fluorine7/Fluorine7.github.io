@@ -3,7 +3,6 @@
   const $ = id => document.getElementById(id);
   const header = document.querySelector('header');
   const cards = [...document.querySelectorAll('.gallery a')];
-  const filters = [...document.querySelectorAll('.filters button')];
   const slides = [
     ['perseus','NGC 1333','英仙座','Perseus','NGC-1333'],
     ['sho','NGC 3372','船底座','Carina','banner_eta'],
@@ -42,11 +41,17 @@
     $('language').setAttribute('aria-label',lang === 'en' ? '中文' : 'English');
     feature(0);
   };
-  for (const button of filters) button.onclick = () => {
-    const kind = button.dataset.kind;
-    for (const filter of filters) filter.setAttribute('aria-pressed', String(filter === button));
-    for (const card of cards) card.hidden = kind !== 'all' && kind !== card.dataset.kind;
-  };
+  function bindFilters(group, entries, key) {
+    const filters = group.querySelectorAll('button');
+    for (const button of filters) button.onclick = () => {
+      const value = button.dataset[key];
+      for (const filter of filters) filter.setAttribute('aria-pressed', String(filter === button));
+      for (const entry of entries) entry.hidden = value !== 'all' && value !== entry.dataset[key];
+    };
+    group.hidden = false;
+  }
+  bindFilters(document.querySelector('#Gallery .filters'), cards, 'kind');
+  bindFilters($('project-filters'), document.querySelectorAll('.project'), 'access');
   const viewer = $('viewer');
   let list = [], index = 0;
   function show(step) {

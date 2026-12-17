@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fluorine Zhu — 天文摄影作品集</title>
-<meta name="description" content="Fluorine Zhu 的天文摄影作品集。浏览星云、星系和彗星影像。">
+<meta name="description" content="Fluorine Zhu 的天文摄影作品集。浏览星云、星系和彗星影像，探索天文小工具和天文摄影软件。">
 <meta name="theme-color" content="#090a0c">
 <meta property="og:image" content="https://fluorine7.github.io/images/NGC-1333.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2309090c'/%3E%3Cpath fill='%23f3dfbb' d='M20 0Q21 19 40 20Q21 21 20 40Q19 21 0 20Q19 19 20 0'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="portfolio.css?v=3">
-<script defer src="portfolio.js?v=2"></script>
+<link rel="stylesheet" href="portfolio.css?v=4">
+<script defer src="portfolio.js?v=3"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -22,6 +22,7 @@
   <a class="mark" href="#top" aria-label="Fluorine Zhu"><svg><use href="#spark"/></svg>Fluorine Zhu</a>
   <nav id="links">
     <a href="#Gallery" data-en="Work">摄影作品</a>
+    <a href="#projects" data-en="Software">软件项目</a>
     <a href="#about" data-en="About">关于我</a>
     <a href="#contact" data-en="Contact">联系</a>
   </nav>
@@ -98,6 +99,90 @@
     <svg aria-hidden="true"><use href="#arrow"/></svg>
   </a>
 </aside>
+<section class="wrap projects" id="projects" aria-labelledby="projects-title">
+  <div class="section-head">
+    <h2 id="projects-title" data-en="Software">软件项目</h2>
+    <div class="filters" id="project-filters" role="group" aria-labelledby="projects-title" hidden>
+      <button aria-pressed="true" data-access="all" data-en="All">全部</button>
+      <button aria-pressed="false" data-access="open" data-en="Open source">开源</button>
+      <button aria-pressed="false" data-access="closed" data-en="Binary only">闭源</button>
+    </div>
+  </div>
+  <div class="project-list">
+    <article class="project" data-access="open">
+      <div class="project-head">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="15" cy="17" r="11"/><ellipse cx="11" cy="13" rx="3.2" ry="2.6"/><circle cx="17" cy="22" r="1.7"/><path d="m19 14 8-9h4"/><circle cx="19" cy="14" r="1.5"/></svg>
+        <h3 id="project-MoonLabeler"><span data-en="MoonLabeler">MoonLabeler</span></h3>
+      </div>
+      <p data-en="Match lunar photos to a map, label craters, maria and landing sites, and export PNG or editable SVG files.">将月面照片与月球地图配准，标注环形山、月海和着陆点，导出 PNG 或可编辑的 SVG。</p>
+      <div class="project-links"><span data-en="Open source">开源</span><a href="https://github.com/Fluorine7/MoonLabeler" target="_blank" rel="noopener" aria-describedby="project-MoonLabeler"><span data-en="Source">源码</span><svg aria-hidden="true"><use href="#external"/></svg></a><a href="https://github.com/Fluorine7/MoonLabeler/releases" target="_blank" rel="noopener" aria-describedby="project-MoonLabeler"><span data-en="Downloads">下载</span><svg aria-hidden="true"><use href="#external"/></svg></a></div>
+    </article>
+    <article class="project" data-access="open">
+      <div class="project-head">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="18" height="18" rx="2"/><path d="M10 4v18m6-18v18M4 10h18M4 16h18"/><path d="M12 25v3h16V12h-3"/></svg>
+        <h3 id="project-AstroDrizzle-Studio"><span data-en="AstroDrizzle Studio">AstroDrizzle Studio</span></h3>
+      </div>
+      <p data-en="Reconstruct planetary, solar, lunar and ISS images with Drizzle, multi-point lunar alignment and alt-az field derotation.">用 Drizzle 重建行星、日月和空间站影像，支持月面多点对齐和经纬仪拍摄的场旋校正。</p>
+      <div class="project-links"><span data-en="Open source">开源</span><a href="https://github.com/Fluorine7/AstroDrizzle-Studio" target="_blank" rel="noopener" aria-describedby="project-AstroDrizzle-Studio"><span data-en="Source">源码</span><svg aria-hidden="true"><use href="#external"/></svg></a><a href="https://github.com/Fluorine7/AstroDrizzle-Studio/releases" target="_blank" rel="noopener" aria-describedby="project-AstroDrizzle-Studio"><span data-en="Downloads">下载</span><svg aria-hidden="true"><use href="#external"/></svg></a></div>
+    </article>
+    <article class="project" data-access="closed">
+      <div class="project-head">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1c1 13 2 14 15 15-13 1-14 2-15 15C15 18 14 17 1 16 14 15 15 14 16 1Z"/><path d="m6 6 5 5m10 10 5 5M6 26l5-5M21 11l5-5"/></svg>
+        <h3 id="project-AstroDiffraction-PixInsight-Releases"><span data-en="AstroDiffraction">AstroDiffraction</span></h3>
+      </div>
+      <p data-en="Add diffraction spikes to linear images in PixInsight before stretching. Available for Windows and Apple silicon Macs.">在 PixInsight 中为拉伸前的线性图像添加衍射星芒。提供 Windows 和 Apple 芯片 Mac 安装包。</p>
+      <div class="project-links"><span data-en="Binary only">闭源 · 仅安装包</span><a href="https://github.com/Fluorine7/AstroDiffraction-PixInsight-Releases#readme" target="_blank" rel="noopener" aria-describedby="project-AstroDiffraction-PixInsight-Releases"><span data-en="Downloads &amp; setup">安装包与说明</span><svg aria-hidden="true"><use href="#external"/></svg></a></div>
+    </article>
+    <article class="project" data-access="open">
+      <div class="project-head">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M21 5a12 12 0 0 0 0 22"/><path d="M6 10h4m-6 6h5m-3 6h4" opacity=".65"/></svg>
+        <h3 id="project-Lunar-Eclipse-Align-Tool"><span data-en="Lunar Eclipse Align Tool">月食圆面对齐工具</span></h3>
+      </div>
+      <p data-en="Fit the lunar limb in each frame to keep the Moon centered throughout a lunar eclipse, even as the brightness changes.">逐帧拟合月球边缘，按月面中心对齐从偏食到全食、再到复圆的照片。</p>
+      <div class="project-links"><span data-en="Open source">开源</span><a href="https://github.com/Fluorine7/Lunar-Eclipse-Align-Tool" target="_blank" rel="noopener" aria-describedby="project-Lunar-Eclipse-Align-Tool"><span data-en="Source">源码</span><svg aria-hidden="true"><use href="#external"/></svg></a><a href="https://github.com/Fluorine7/Lunar-Eclipse-Align-Tool/releases" target="_blank" rel="noopener" aria-describedby="project-Lunar-Eclipse-Align-Tool"><span data-en="Past releases">历史版本</span><svg aria-hidden="true"><use href="#external"/></svg></a></div>
+    </article>
+    <article class="project" data-access="open">
+      <div class="project-head">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="8"/><path d="M16 2v3m0 22v3M2 16h3m22 0h3M6 6l2 2m16 16 2 2M6 26l2-2M24 8l2-2M10 13c4 5 7-4 12 1M10 18c4 5 7-4 12 1"/></svg>
+        <h3 id="project-XiheFITSProcessor"><span data-en="Xihe FITS Processor">羲和 FITS 处理工具</span></h3>
+      </div>
+      <p data-en="Split CHASE/HIS Level 1 FITS cubes into individual 2D images or convert them to 16-bit monochrome SER video.">将羲和号（CHASE/HIS）的一级 FITS 数据立方体拆成二维图像，或转换为 16 位单色 SER 视频。</p>
+      <div class="project-links"><span data-en="Open source">开源</span><a href="https://github.com/Fluorine7/XiheFITSProcessor" target="_blank" rel="noopener" aria-describedby="project-XiheFITSProcessor"><span data-en="Source">源码</span><svg aria-hidden="true"><use href="#external"/></svg></a><a href="https://github.com/Fluorine7/XiheFITSProcessor/releases" target="_blank" rel="noopener" aria-describedby="project-XiheFITSProcessor"><span data-en="Past releases">历史版本</span><svg aria-hidden="true"><use href="#external"/></svg></a></div>
+    </article>
+    <article class="project" data-access="open">
+      <div class="project-head">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M6 10q10 5 20 0M4 15q12 5 24 0M6 22q7 3 10 2m8-2 2-1"/><ellipse cx="20" cy="22" rx="3" ry="1.7"/></svg>
+        <h3 id="project-PlanetProcessing"><span data-en="PlanetProcessing">PlanetProcessing</span></h3>
+      </div>
+      <p data-en="A planetary imaging workbench. I contributed to raw Bayer Drizzle stacking, RGB channel alignment and the macOS port.">行星影像处理工作台。我参与了原始 Bayer 数据的 Drizzle 叠加、RGB 通道配准和 macOS 移植。</p>
+      <div class="project-links"><span data-en="Contributor">开源协作</span><a href="https://github.com/Fluorine7/PlanetProcessing" target="_blank" rel="noopener" aria-describedby="project-PlanetProcessing"><span data-en="Source">源码</span><svg aria-hidden="true"><use href="#external"/></svg></a><a href="https://github.com/YellowCatMeowmeow/PlanetProcessing" target="_blank" rel="noopener" aria-describedby="project-PlanetProcessing"><span data-en="Upstream">原项目</span><svg aria-hidden="true"><use href="#external"/></svg></a></div>
+    </article>
+    <article class="project" data-access="open">
+      <div class="project-head">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 13 7-13 7-13-7zM3 16l13 7 13-7M3 22l13 7 13-7"/></svg>
+        <h3 id="project-Fluorine7-PixInsight-Scripts"><span data-en="PixInsight Batch Scripts">PixInsight 批处理脚本</span></h3>
+      </div>
+      <p data-en="Four scripts for renaming files by header values, editing keywords, integrating sliding windows and cleaning up XISF files.">四个脚本，分别用于按文件头重命名、批量编辑关键字、滑动窗口叠加和清理 XISF 附带图像。</p>
+      <div class="project-links"><span data-en="Open source">开源</span><a href="https://github.com/Fluorine7/Fluorine7-PixInsight-Scripts" target="_blank" rel="noopener" aria-describedby="project-Fluorine7-PixInsight-Scripts"><span data-en="Source">源码</span><svg aria-hidden="true"><use href="#external"/></svg></a><a href="https://github.com/Fluorine7/Fluorine7-PixInsight-Scripts#readme" target="_blank" rel="noopener" aria-describedby="project-Fluorine7-PixInsight-Scripts"><span data-en="Installation">安装说明</span><svg aria-hidden="true"><use href="#external"/></svg></a></div>
+    </article>
+    <article class="project" data-access="open">
+      <div class="project-head">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="11" r="8"/><circle cx="10.5" cy="21" r="8"/><circle cx="21.5" cy="21" r="8"/></svg>
+        <h3 id="project-wbcal"><span data-en="wbcal">wbcal</span></h3>
+      </div>
+      <p data-en="Read the as-shot white balance from camera RAW files and calculate RGB multipliers for PixInsight PixelMath.">从相机 RAW 文件读取拍摄时的白平衡，计算可直接用于 PixInsight PixelMath 的 RGB 系数。</p>
+      <div class="project-links"><span data-en="Open source">开源</span><a href="https://github.com/Fluorine7/wbcal" target="_blank" rel="noopener" aria-describedby="project-wbcal"><span data-en="Source">源码</span><svg aria-hidden="true"><use href="#external"/></svg></a></div>
+    </article>
+    <article class="project" data-access="open">
+      <div class="project-head">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><ellipse cx="16" cy="16" rx="5" ry="11" transform="rotate(30 16 16)"/><path d="m4 9 24 14M9 28 23 4"/></svg>
+        <h3 id="project-j2000-jnow-converter"><span data-en="J2000 ↔ JNow Converter">J2000 ↔ JNow 坐标转换</span></h3>
+      </div>
+      <p data-en="Convert right ascension and declination between FK5 J2000 and the mean equator and equinox of a specified UTC date.">输入赤经、赤纬和 UTC 时间，在 FK5 的 J2000 坐标与指定日期的平赤道坐标之间双向换算。</p>
+      <div class="project-links"><span data-en="Open source">开源</span><a href="https://github.com/Fluorine7/j2000-jnow-converter" target="_blank" rel="noopener" aria-describedby="project-j2000-jnow-converter"><span data-en="Source">源码</span><svg aria-hidden="true"><use href="#external"/></svg></a></div>
+    </article>
+  </div>
+</section>
 <section class="wrap bio" id="about">
   <img loading="lazy" src="images/pic08_milky.webp" alt="Milky Way" width="1000" height="548">
   <div>

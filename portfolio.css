@@ -69,6 +69,20 @@ html[lang=en] h2{font:normal clamp(36px,3.2vw,60px)/1.12 var(--serif);letter-spa
 .tools a svg:first-child{color:var(--gold);width:18px;height:18px}
 .tools a svg:last-child{width:16px;transition:transform .2s}
 .tools a:hover svg:last-child{transform:translateX(3px)}
+.projects{border-top:1px solid var(--rule)}
+.project-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.project{display:flex;flex-direction:column;padding:24px 24px 12px;border:1px solid #ffffff1c;border-radius:14px;background:linear-gradient(125deg,#151619,#0e1014)}
+.project-head,.project-links,.project-links a{display:flex;align-items:center}
+.project-head{gap:13px}
+.project-head svg{width:30px;height:30px;color:var(--gold);stroke-width:1.35}
+.project h3{margin:0;font-size:19px;font-weight:550;line-height:1.35;letter-spacing:.005em;overflow-wrap:anywhere}
+.project p{margin:15px 0 18px;color:#bcbdc4;font-size:14px;line-height:1.8;text-wrap:pretty}
+.project-links{margin-top:auto;border-top:1px solid #ffffff15;padding-top:5px;gap:16px;font-size:13px;flex-wrap:wrap}
+.project-links>span{color:var(--muted);font-size:12px;margin-right:auto}
+.project[data-access=closed] .project-links>span{color:var(--gold)}
+.project-links a{min-height:44px;gap:4px}
+.project-links svg{width:15px;height:15px;stroke-width:1.7;color:var(--gold);transition:transform .2s}
+.project-links a:hover svg{transform:translate(2px,-2px)}
 .bio img{width:100%;height:auto}
 .bio p{margin:18px 0}
 blockquote{font:italic 22px/1.5 var(--serif);color:#d7c5a9}
@@ -86,6 +100,9 @@ dialog::backdrop{background:black}
 #original{gap:7px;font-size:14px;white-space:nowrap}
 #large{width:100%;height:100%;object-fit:contain}
 .lightbar.controls{justify-content:center}
+@media(max-width:1100px){
+  .project-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media(max-width:990px){
   header{gap:25px}nav{gap:20px}
   .gallery{grid-template-columns:repeat(2,1fr)}
@@ -130,6 +147,12 @@ dialog::backdrop{background:black}
   .filters{gap:18px;font-size:13px}
   h2{font-size:23px}
   .gallery{grid-template-columns:1fr;gap:27px}
+  .project-list{grid-template-columns:1fr;gap:12px}
+  .project{padding:18px 18px 6px}
+  .project h3{font-size:18px}
+  .project-head svg{width:27px;height:27px}
+  .project p{margin:10px 0 14px}
+  .project-links{gap:0 13px;padding-top:2px}
   .gallery img{margin-bottom:4px}
   .bio{grid-template-columns:1fr;gap:26px}
   .bio p{font-size:15px}
